@@ -42,6 +42,12 @@ public class OcorrenciaService : IOcorrenciaService
         return Montar(ocorrencia);
     }
 
+    public async Task<OcorrenciaDto?> ObterAsync(int id, CancellationToken ct = default)
+    {
+        var ocorrencia = await _db.Ocorrencias.AsNoTracking().FirstOrDefaultAsync(o => o.Id == id, ct);
+        return ocorrencia is null ? null : Montar(ocorrencia);
+    }
+
     public async Task<bool> RemoverAsync(int id, CancellationToken ct = default)
     {
         var ocorrencia = await _db.Ocorrencias.FirstOrDefaultAsync(o => o.Id == id, ct);

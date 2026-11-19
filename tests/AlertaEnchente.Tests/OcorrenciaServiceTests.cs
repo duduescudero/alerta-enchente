@@ -89,6 +89,23 @@ public class OcorrenciaServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task ObterAsync_ComIdExistente_DevolveAOcorrencia()
+    {
+        var criada = await _servico.CriarAsync(Pedido("jardim-helena", TipoOcorrencia.CorregoSubindo, "Margem do córrego"));
+
+        var obtida = await _servico.ObterAsync(criada!.Id);
+
+        Assert.NotNull(obtida);
+        Assert.Equal("Margem do córrego", obtida!.Local);
+    }
+
+    [Fact]
+    public async Task ObterAsync_ComIdInexistente_DevolveNulo()
+    {
+        Assert.Null(await _servico.ObterAsync(999));
+    }
+
+    [Fact]
     public async Task RemoverAsync_ComIdInexistente_DevolveFalso()
     {
         Assert.False(await _servico.RemoverAsync(999));

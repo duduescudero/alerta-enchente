@@ -4,7 +4,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AlertaEnchente.Tests;
 
-/// <summary>Banco SQLite em memória, novo para cada teste (rápido e isolado).</summary>
+/// <summary>
+/// Banco SQLite em memória, novo para cada teste (rápido e isolado).
+/// O esquema é criado pelas MIGRAÇÕES do EF Core, as mesmas da aplicação: se uma migração quebrar, os testes quebram.
+/// </summary>
 public sealed class BancoEmMemoria : IDisposable
 {
     private readonly SqliteConnection _conexao;
@@ -18,7 +21,7 @@ public sealed class BancoEmMemoria : IDisposable
 
         var opcoes = new DbContextOptionsBuilder<AppDbContext>().UseSqlite(_conexao).Options;
         Contexto = new AppDbContext(opcoes);
-        Contexto.Database.EnsureCreated();
+        Contexto.Database.Migrate();
     }
 
     public void Dispose()

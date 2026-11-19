@@ -486,3 +486,8 @@ $RECYCLE.BIN/
 *.db
 *.db-shm
 *.db-wal
+
+# banco SQLite local gerado pela aplicação
+alertaenchente.db*
+*.db-shm
+*.db-wal

@@ -10,6 +10,9 @@ public interface IOcorrenciaService
     /// <summary>Devolve null quando a região informada não existe.</summary>
     Task<OcorrenciaDto?> CriarAsync(NovaOcorrenciaRequest pedido, CancellationToken ct = default);
 
+    /// <summary>Devolve null quando a ocorrência não existe.</summary>
+    Task<OcorrenciaDto?> ObterAsync(int id, CancellationToken ct = default);
+
     /// <summary>Devolve false quando a ocorrência não existe.</summary>
     Task<bool> RemoverAsync(int id, CancellationToken ct = default);
 

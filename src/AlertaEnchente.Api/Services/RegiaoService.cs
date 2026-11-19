@@ -39,6 +39,42 @@ public class RegiaoService : IRegiaoService
         return regiao is null ? null : Montar(regiao);
     }
 
+    public async Task<RegiaoDto> CriarAsync(NovaRegiaoRequest pedido, CancellationToken ct = default)
+    {
+        // A entidade valida as regras (cotas, nome, córrego) e gera o id quando ele não vem no pedido
+        var regiao = Regiao.Criar(pedido.Nome, pedido.Corrego, pedido.CotaAlertaCm, pedido.CotaEmergenciaCm, pedido.Id);
+
+        if (await _db.Regioes.AnyAsync(r => r.Id == regiao.Id, ct))
+            throw new ConflitoException($"Já existe uma região com o id '{regiao.Id}'.");
+
+        _db.Regioes.Add(regiao);
+        await _db.SaveChangesAsync(ct);
+        return Montar(regiao);
+    }
+
+    public async Task<RegiaoDto?> AtualizarAsync(string id, AtualizarRegiaoRequest pedido, CancellationToken ct = default)
+    {
+        var regiao = await _db.Regioes
+            .Include(r => r.Leituras)
+            .FirstOrDefaultAsync(r => r.Id == id, ct);
+
+        if (regiao is null) return null;
+
+        regiao.Atualizar(pedido.Nome, pedido.Corrego, pedido.CotaAlertaCm, pedido.CotaEmergenciaCm);
+        await _db.SaveChangesAsync(ct);
+        return Montar(regiao);   // o farol é recalculado com as cotas novas
+    }
+
+    public async Task<bool> RemoverAsync(string id, CancellationToken ct = default)
+    {
+        var regiao = await _db.Regioes.FirstOrDefaultAsync(r => r.Id == id, ct);
+        if (regiao is null) return false;
+
+        _db.Regioes.Remove(regiao);   // leituras e ocorrências saem em cascata (chave estrangeira)
+        await _db.SaveChangesAsync(ct);
+        return true;
+    }
+
     public async Task<IReadOnlyList<LeituraDto>?> ListarLeiturasAsync(string id, int limite, CancellationToken ct = default)
     {
         if (!await _db.Regioes.AnyAsync(r => r.Id == id, ct)) return null;

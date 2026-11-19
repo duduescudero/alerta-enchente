@@ -37,6 +37,8 @@ public class AppDbContext : DbContext
             e.Property(o => o.Local).HasMaxLength(120).IsRequired();
             e.Property(o => o.Descricao).HasMaxLength(500);
             e.Property(o => o.Tipo).HasConversion<string>().HasMaxLength(30);
+            // Migração 2: acelera "ocorrências da região, mais recentes primeiro"
+            e.HasIndex(o => new { o.RegiaoId, o.CriadoEm });
             e.HasOne<Regiao>()
                 .WithMany()
                 .HasForeignKey(o => o.RegiaoId)
