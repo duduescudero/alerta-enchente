@@ -21,11 +21,11 @@ Como ler as tabelas: a coluna **Prompt** traz um resumo fiel do que foi pedido, 
 
 | # | Objetivo | Prompt (resumo fiel) | Resultado e validação pela equipe |
 |---|---|---|---|
-| 1 |  |  |  |
-| 2 |  |  |  |
-| 3 |  |  |  |
-| 4 |  |  |  |
-| 5 |  |  |  |
+| 1 | Estruturar a solução | Apoio na organização inicial do projeto em C#, definindo a estrutura da solução, separação de camadas e responsabilidades de cada componente da API AlertaEnchente. | Estrutura inicial criada, com separação entre domínio, aplicação, infraestrutura e apresentação, seguindo uma organização adequada para manutenção do projeto. |
+| 2 | Modelar o domínio | Orientação para criar as entidades e regras de negócio relacionadas a regiões, cotas de córregos e ocorrências de enchentes, utilizando conceitos de Programação Orientada a Objetos. | Entidades e regras de domínio implementadas, com validações para cadastro e atualização e utilização de encapsulamento para proteger os dados. |
+| 3 | Desenvolver os endpoints | Apoio na criação dos primeiros endpoints da Web API, utilizando ASP.NET Core, DTOs e operações HTTP para cadastrar, consultar e gerenciar informações de regiões e ocorrências. | Endpoints iniciais implementados, com separação entre entidades e DTOs e testes das operações de consulta e cadastro. |
+| 4 | Integrar banco de dados | Orientação para configurar o Entity Framework Core, criar o contexto do banco de dados e implementar consultas utilizando LINQ, relacionando regiões e ocorrências. | Integração com banco de dados implementada, com mapeamento das entidades, consultas LINQ e validação da persistência das informações. |
+| 5 | Implementar operações assíncronas e testes | Revisão da utilização de métodos assíncronos na API e apoio na criação de testes automatizados para validar regras de negócio, operações HTTP e comportamento do banco de dados. | Operações assíncronas implementadas nos fluxos de acesso aos dados e testes automatizados criados para verificar o funcionamento dos principais recursos da API. |
 
 ---
 
