@@ -7,7 +7,7 @@
 
 | Item | Detalhe |
 |---|---|
-| Ferramenta | Claude (Anthropic) |
+| Ferramenta | IA generativa (assistente de chat) |
 | Papel da IA | Apoio na estrutura da solução, na revisão contra a rubrica e na escrita de testes |
 | Papel da equipe | Definir o problema e as regras de risco, desenhar o domínio, revisar cada trecho, rodar os testes e validar a API |
 | Dados usados nas conversas | Só dados simulados (regiões, cotas e níveis de demonstração). Nenhum dado pessoal |

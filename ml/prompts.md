@@ -7,7 +7,7 @@
 
 | Item | Detalhe |
 |---|---|
-| Ferramenta | Claude (Anthropic) |
+| Ferramenta | IA generativa (assistente de chat) |
 | Papel da IA | Apoio na organização do notebook, na revisão da metodologia (vazamento de dados, validação temporal, métricas para classes raras) e na escrita do relatório |
 | Papel da equipe | Definir a pergunta de ML, escolher a fonte de dados e as estações, decidir o modelo, executar o notebook, conferir os resultados e escrever as conclusões |
 | Dados usados nas conversas | Somente dados públicos do INMET. Nenhum dado pessoal |

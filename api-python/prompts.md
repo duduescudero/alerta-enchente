@@ -7,7 +7,7 @@
 
 | Item | Detalhe |
 |---|---|
-| Ferramenta | Claude (Anthropic) |
+| Ferramenta | IA generativa (assistente de chat) |
 | Papel da IA | Ler o guia da disciplina e propor a arquitetura em camadas. Escrever o domínio, os repositórios, as migrações, as rotas e os testes. Executar a API e os testes e gerar as evidências |
 | Papel da equipe | Definir o problema e a CitizenTech (o AlertaEnchente), exigir que a API seguisse o contrato do app de Mobile, revisar cada camada e conferir as evidências |
 | Dados usados nas conversas | Só dados simulados (regiões, cotas e níveis de demonstração). Nenhum dado pessoal |
