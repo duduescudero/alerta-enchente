@@ -81,8 +81,8 @@ Regra do farol (`src/risco.ts`): **verde** abaixo da cota de atenção, **amarel
 Pré-requisitos: **Node 20+** e o app **Expo Go** no celular (Android ou iPhone). O repositório já é o projeto completo: não precisa criar outro.
 
 ```bash
-git clone https://github.com/duduescudero/alerta-enchente-mobile.git
-cd alerta-enchente-mobile
+git clone https://github.com/duduescudero/alerta-enchente.git
+cd alerta-enchente/mobile
 npm install          # instala as dependências (inclui o expo-sqlite)
 npx expo start       # abre o servidor e mostra o QR code
 ```

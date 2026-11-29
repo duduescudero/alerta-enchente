@@ -14,7 +14,7 @@ API REST em **Python (FastAPI)**, com **PostgreSQL**, migrações **Alembic**, d
 | Problema, em uma frase | Moradores de áreas alagáveis recebem os avisos de enchente tarde demais para proteger pessoas e bens. |
 | Como funciona | Um sensor mede o nível do córrego e envia para esta API, que classifica o risco (verde, amarelo ou vermelho) pelas cotas de cada região. O app mostra o farol e o que fazer, e o morador registra problemas (rua alagada, bueiro entupido) que a prefeitura acompanha. |
 | O que cada parte faz | **SOA (este repositório):** dados, regras e contrato REST. **Mobile:** app do morador, que consome `GET /regioes`. **Physical Computing:** sensor ESP32, que envia `POST /regioes/{id}/leituras`. **Operating Systems:** VM Linux que hospeda o serviço. **Cybersecurity:** proteção de dados pessoais. **IA/ML:** previsão de chuva intensa. |
-| Link do repositório | https://github.com/duduescudero/alerta-enchente-api |
+| Link do repositório | https://github.com/duduescudero/alerta-enchente (pasta `api-python/`) |
 | Indicador de impacto | Tempo entre a leitura do sensor e o farol no app; ocorrências resolvidas por região |
 | ODS conectados | ODS 9, ODS 11 e ODS 13 |
 
@@ -81,8 +81,8 @@ Os erros sempre voltam como `{"erro": "mensagem"}`. Erros de formato trazem tamb
 Pré-requisitos: **Python 3.11 ou superior** e **Docker** (ou um PostgreSQL instalado).
 
 ```bash
-git clone https://github.com/duduescudero/alerta-enchente-api.git
-cd alerta-enchente-api
+git clone https://github.com/duduescudero/alerta-enchente.git
+cd alerta-enchente/api-python
 
 cp .env.example .env              # Windows: copy .env.example .env   → troque a senha nos dois lugares
 docker compose up -d              # sobe o PostgreSQL 17 com usuário, senha e banco do .env
@@ -129,7 +129,7 @@ Os testes de API usam um SQLite em memória descartável (como o guia permite). 
 
 ## Integração com as outras partes da CitizenTech
 
-**App de Mobile:** no repositório [alerta-enchente-mobile](https://github.com/duduescudero/alerta-enchente-mobile), crie um `.env` com `EXPO_PUBLIC_API_URL=http://<IP-do-computador>:8000`. O app passa a ler `GET /regioes` desta API, no mesmo formato de `src/types.ts`.
+**App de Mobile:** na pasta [`mobile/`](../mobile) deste repositório, crie um `.env` com `EXPO_PUBLIC_API_URL=http://<IP-do-computador>:8000`. O app passa a ler `GET /regioes` desta API, no mesmo formato de `src/types.ts`.
 
 Na evidência abaixo, o "sensor" envia 125 cm para o Jardim Helena e o app muda de ATENÇÃO para **PERIGO**:
 

@@ -44,8 +44,8 @@ O **AlertaEnchente** avisa moradores de áreas alagáveis do Jardim Helena (Zona
 Pré-requisito: **Python 3.11 ou superior**.
 
 ```bash
-git clone https://github.com/duduescudero/alerta-enchente-ml.git
-cd alerta-enchente-ml
+git clone https://github.com/duduescudero/alerta-enchente.git
+cd alerta-enchente/ml
 python -m venv .venv
 # Windows: .venv\Scripts\activate    |    Linux/Mac: source .venv/bin/activate
 pip install -r ml/requirements.txt

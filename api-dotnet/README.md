@@ -38,8 +38,8 @@ Backend em **C# / .NET 8**: Web API, Entity Framework Core com migrações e SQL
 Pré-requisito: **.NET SDK 8** ou mais novo. Confira com `dotnet --version`.
 
 ```bash
-git clone https://github.com/duduescudero/alerta-enchente-dotnet.git
-cd alerta-enchente-dotnet
+git clone https://github.com/duduescudero/alerta-enchente.git
+cd alerta-enchente/api-dotnet
 dotnet run --project src/AlertaEnchente.Api
 ```
 
@@ -118,7 +118,7 @@ Os erros seguem o padrão **ProblemDetails**:
 
 ## Integração com o app mobile
 
-O app mobile ([alerta-enchente-mobile](https://github.com/duduescudero/alerta-enchente-mobile)) consome `GET /regioes` neste mesmo formato. Para o app usar esta API no lugar dos dados de demonstração:
+O app mobile (pasta [`mobile/`](../mobile)) consome `GET /regioes` neste mesmo formato. Para o app usar esta API no lugar dos dados de demonstração:
 
 ```bash
 EXPO_PUBLIC_API_URL=http://localhost:5080 npx expo start --web
